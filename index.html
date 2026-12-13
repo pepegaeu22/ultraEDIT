@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EditULTRA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0b12;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #11111b;
+    padding: 28px 18px;
+    border-right: 1px solid #29293a;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: white;
+}
+
+.menu-title {
+    color: #77778c;
+    font-size: 11px;
+    margin: 25px 10px 12px;
+}
+
+.nav {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 5px 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #aaaabd;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav:hover,
+.nav.active {
+    background: #29213e;
+    color: #c4b5fd;
+}
+
+main {
+    flex: 1;
+    padding: 40px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #9292a7;
+}
+
+.profile {
+    background: #211b32;
+    padding: 12px 18px;
+    border-radius: 20px;
+}
+
+.hero {
+    margin-top: 35px;
+    padding: 35px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #302052, #17172a);
+    border: 1px solid #514075;
+}
+
+.hero h2 {
+    font-size: 27px;
+}
+
+.hero p {
+    color: #c2b9d5;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #14141f;
+    border: 1px solid #29293a;
+    border-radius: 15px;
+    padding: 24px;
+    min-height: 155px;
+}
+
+.emoji {
+    font-size: 27px;
+}
+
+.card p {
+    color: #9292a7;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.action {
+    background: #8b5cf6;
+    color: white;
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.action:hover {
+    background: #a78bfa;
+}
+
+#message {
+    margin-top: 25px;
+    color: #c4b5fd;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 165px;
+        padding: 18px 10px;
+    }
+
+    main {
+        padding: 22px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">Edit<span>ULTRA</span></div>
+
+    <div class="menu-title">HLAVNÍ MENU</div>
+
+    <button class="nav active" onclick="showPage('Dashboard', this)">
+        🏠 Dashboard
+    </button>
+
+    <button class="nav" onclick="showPage('Video Editor', this)">
+        🎬 Video Editor
+    </button>
+
+    <button class="nav" onclick="showPage('Thumbnail Maker', this)">
+        🖼️ Thumbnail Maker
+    </button>
+
+    <button class="nav" onclick="showPage('Publishing Center', this)">
+        📅 Publishing Center
+    </button>
+
+    <div class="menu-title">NÁSTROJE</div>
+
+    <button class="nav" onclick="showPage('AI Assistant', this)">
+        🤖 AI Assistant
+    </button>
+
+    <button class="nav" onclick="showPage('Nastavení', this)">
+        ⚙️ Nastavení
+    </button>
+
+</aside>
+
+<main>
+
+    <div class="top">
+        <div>
+            <h1 id="heading">Dashboard</h1>
+            <div class="subtitle">
+                Tvoje kreativní centrum začíná právě tady.
+            </div>
+        </div>
+
+        <div class="profile">👤 Creator</div>
+    </div>
+
+    <section class="hero">
+        <h2>Vítej v EditULTRA 🚀</h2>
+
+        <p>
+            Vytvářej. Upravuj. Publikuj.
+            Všechno na jednom místě.
+        </p>
+
+        <button class="action"
+        onclick="showPage('Video Editor')">
+            Začít tvořit →
+        </button>
+    </section>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🎬</div>
+            <h3>Video Editor</h3>
+            <p>Vytvářej a upravuj svá videa.</p>
+            <button class="action"
+            onclick="showPage('Video Editor')">
+                Otevřít
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🖼️</div>
+            <h3>Thumbnail Maker</h3>
+            <p>Navrhuj náhledovky pro svá videa.</p>
+            <button class="action"
+            onclick="showPage('Thumbnail Maker')">
+                Otevřít
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📅</div>
+            <h3>Publishing Center</h3>
+            <p>Plánuj a spravuj publikování obsahu.</p>
+            <button class="action"
+            onclick="showPage('Publishing Center')">
+                Otevřít
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🤖</div>
+            <h3>AI Assistant</h3>
+            <p>Pomoc s názvy, popisky a nápady.</p>
+            <button class="action"
+            onclick="showPage('AI Assistant')">
+                Otevřít
+            </button>
+        </div>
+
+    </div>
+
+    <div id="message">
+        Vyber si nástroj v menu a začni tvořit.
+    </div>
+
+</main>
+</div>
+
+<script>
+
+function showPage(name, button) {
+
+    document.getElementById("heading").textContent = name;
+
+    document.getElementById("message").textContent =
+        "Sekce " + name + " je připravena pro další vývoj!";
+
+    document.querySelectorAll(".nav").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+}
+
+</script>
+
+</body>
+</html>
